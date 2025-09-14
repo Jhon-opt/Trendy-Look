@@ -1,0 +1,19 @@
+<div class="join flex justify-center items-center mt-4 mb-10">
+  @for (page of getPagesList(); track page) {
+<input
+  class="join-item btn btn-square"
+  type="radio"
+  name="options"
+  [value]="page"
+  [checked]="page === activatedPage()"
+  [attr.aria-label]="page"
+  [routerLink]="[]"
+  [queryParams]="{ page: page }"
+  (click)="activatedPage.set(page)"
+  />
+
+  }
+
+  
+
+</div>

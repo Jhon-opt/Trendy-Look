@@ -1,0 +1,64 @@
+<div class="overflow-x-auto">
+  <table class="table">
+    <!-- head -->
+    <thead>
+      <tr>
+        <th>
+          <label>
+            <input type="checkbox" class="checkbox" />
+          </label>
+        </th>
+        <th>Titulo</th>
+        <th>Precio</th>
+        <th>Inventario</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- row 1 -->
+      @for (productos of products(); track productos.id) {
+      <tr>
+        <th>
+          <label>
+            <input type="checkbox" class="checkbox" />
+          </label>
+        </th>
+        <td>
+          <div class="flex items-center gap-3">
+            <div class="avatar">
+              <div class="mask mask-squircle h-12 w-12">
+                <img [src]="productos.images | productsImage" [alt]="productos.title" />
+              </div>
+            </div>
+            <div>
+              <a [routerLink]="['/admin/products',productos.id]" class="font-bold hover:text-accent transition-colors duration-300">{{productos.title}}</a>
+              <div class="text-sm opacity-50">{{productos.sizes.join(", ")}}</div>
+            </div>
+          </div>
+        </td>
+        <td>
+
+
+          <span class="badge badge-ghost badge-sm"> {{productos.price | currency:'USD'}}</span>
+        </td>
+        <td>@if (productos.stock < 10) { <span class="badge badge-error">
+            {{ productos.stock }}</span>
+            }
+            <!--  -->
+            @else if (productos.stock < 20) { <span class="badge badge-warning">{{ productos.stock }}</span>
+              }
+              <!--  -->
+              @else {
+              <span class="badge badge-success">{{ productos.stock }}</span>
+              }</td>
+        <th>
+          <a [routerLink]="['/admin/product', productos.id]" class="btn btn-ghost text-accent btn-xs">
+            Detalles
+          </a>
+        </th>
+      </tr>
+      }
+
+
+  </table>
+</div>

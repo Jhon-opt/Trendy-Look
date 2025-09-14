@@ -1,0 +1,15 @@
+<div class="card bg-base-100  shadow-sm animated animate-fadeInUp">
+  <figure>
+    <img
+      [src]="product().images|productsImage"
+      alt="Shoes" />
+  </figure>
+  <div class="card-body">
+    <h2 class="card-title font-bold font-montserrat text-accent hover:underline cursor-pointer"[routerLink]="['/product',product().slug]"  >{{product().title}}</h2>
+    <p >{{product().description | slice : 0 : 70}} ...</p>
+    <div class="card-actions justify-end font-montserrat">
+
+      <a [routerLink]="['/product',product().slug]"  class="link-accent underline hover" >Ver producto</a>
+    </div>
+  </div>
+</div>

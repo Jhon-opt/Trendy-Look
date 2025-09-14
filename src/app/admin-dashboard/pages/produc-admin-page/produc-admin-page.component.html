@@ -1,0 +1,16 @@
+@if (productsResources.isLoading()) {
+
+<div class="flex justify-center items-center h-screen">
+<span class="loading loading-spinner loading-lg text-accent">
+  Cargando...
+
+</span>
+</div>
+
+}
+
+
+@if(productsResources.hasValue()){
+  <product-details [product]="productsResources.value()!"></product-details>
+  
+}

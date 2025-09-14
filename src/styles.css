@@ -1,1 +1,33 @@
 /* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat&display=swap');
+@import "tailwindcss";
+@plugin "daisyui"{
+  themes: night ;
+}
+
+
+@theme {
+  --font-montserrat: "Montserrat", sans-serif;
+}
+
+@layer base {
+  body {
+    font-family: "Montserrat", sans-serif;
+  }
+}
+
+
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px); /* empieza un poco abajo */
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0); /* sube a su lugar */
+  }
+}
+
+.animate-fadeInUp {
+  animation: fadeInUp 0.5s ease-out;
+}
